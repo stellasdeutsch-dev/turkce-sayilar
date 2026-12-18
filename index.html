@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Числа от 1 до 100 по-турецки · Тимур, Alterna</title>
+<meta name="description" content="Сто турецких чисел из девятнадцати слов: таблица, которую можно трогать, звук, ловушки и тренажёр на скорость.">
+<meta property="og:title" content="Числа от 1 до 100 по-турецки">
+<meta property="og:description" content="Девятнадцать слов, и ты понимаешь цену раньше, чем продавец достал калькулятор.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://stellasdeutsch-dev.github.io/turkce-sayilar/media/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/golos-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/forum-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/gsap-bundle.min.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="snd" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><path d="M9 9h10v11H9zM15 9V4H5v11h4"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 5h-2M8 5V3M12 5V3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8.200 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.5-1.800-2-1-1 1c-1-.5-1.700-1.200-2.200-2.200l1-1-1-2z"/></symbol>
+</svg>
+
+<button class="menu-pill" id="menuBtn" aria-expanded="false" aria-controls="menu"><i class="dot"></i>Меню</button>
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <button class="round menu-x" id="menuX" aria-label="Закрыть"><svg><use href="#x"/></svg></button>
+  <nav aria-label="Разделы">
+    <a href="#sto">Все сто чисел</a><a href="#zvuki">Звуки</a><a href="#podvoh">Подвохи</a><a href="#zhizn">Фразы</a><a href="#trenazher">Тренажёр</a><a href="#alterna">Платформа</a><a href="#cena">Доступ</a>
+  </nav>
+  <a class="btn btn-w" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Написать в WhatsApp</span></a>
+</div>
+
+<main id="top">
+
+<!-- первый экран: мозаика FORA -->
+<section class="hero" aria-label="Первый экран">
+  <a class="t white mark" href="#sto" aria-label="Sayı, по-турецки число">
+    <span class="mark-in" aria-hidden="true"><b data-d="1"><i>S</i></b><b data-d="2"><i>A</i></b><b data-d="3"><i>Y</i></b><b data-d="4"><i>I</i></b></span>
+  </a>
+  <div class="t red h-title">
+    <h1>Числа от 1 до 100 по-турецки</h1>
+    <div>
+      <p class="lead">Пойми цену раньше, чем продавец достанет калькулятор.</p>
+      <a class="go" href="#bazar">Пойти на базар <span class="round"><svg><use href="#down"/></svg></span></a>
+    </div>
+  </div>
+  <div class="t white h-ask" aria-hidden="true">
+    <div class="row big"><span>Ne</span><span>kadar?</span></div>
+    <div class="ask-w" id="askW"><span>yüz yirmi beş</span></div>
+    <div class="row"><span>Сколько стоит?</span><span><em id="askN">125</em> лир</span></div>
+  </div>
+  <a class="t sky h-timur" href="#timur">
+    <span class="pill"><i class="dot"></i>Тимур, автор гайда</span>
+    <img src="media/t-zvuki.webp" width="438" height="1000" alt="Тимур Ахметов" fetchpriority="high">
+  </a>
+  <a class="t pink h-news" href="#alterna">
+    <p class="mid">В конце страницы будет реклама. Ты прочитаешь её по-турецки.</p>
+    <div class="news">
+      <img src="media/n-food.webp" width="1100" height="571" alt="" loading="lazy">
+      <div><p>Alterna, турецкий от A0 до C1</p><span class="more">Посмотреть</span></div>
+    </div>
+  </a>
+  <button class="t sand h-tea" id="tea" type="button" aria-live="polite">
+    <span class="pill"><i class="dot"></i><span id="teaPill">Налей чай</span></span>
+    <span class="tea-w" id="teaW">bir çay</span>
+    <svg id="teaS" viewBox="0 0 480 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </button>
+</section>
+
+<div class="bar" id="bar">
+  <a href="#top"><b>Sayı</b> Турецкий на русском</a>
+  <a class="bar-wa" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener">Написать в WhatsApp</a>
+  <nav aria-label="Основные разделы"><a href="#sto">Числа</a><a href="#trenazher">Тренажёр</a><a href="#alterna">Платформа</a><a href="#cena">Доступ</a></nav>
+</div>
+
+<!-- базар -->
+<section class="g" id="bazar">
+  <div class="t green c5 tall">
+    <h2>Ты на Гранд-базаре</h2>
+    <div class="talk">
+      <p>Видишь шарф. Красивый.</p>
+      <p>Говоришь, ne kadar?</p>
+      <p>Продавец говорит, yüz yirmi beş lira.</p>
+      <p>Ты смотришь на него. Он на тебя. Ему спокойнее, он цену знает.</p>
+      <p>Продавец вздыхает и тянется за калькулятором.</p>
+    </div>
+  </div>
+  <div class="t white c7 tall duel" id="duel1">
+    <div class="row"><h3>Сколько он сказал?</h3><span class="timer" aria-hidden="true">0,0 с</span></div>
+    <button class="said" type="button" data-say="yüz yirmi beş lira"><span>yüz yirmi beş</span><span class="round"><svg><use href="#snd"/></svg></span></button>
+    <div class="opts"></div>
+    <p class="note" aria-live="polite">Можно угадать. Секундомер уже идёт, на базаре тоже никто не ждёт.</p>
+  </div>
+</section>
+
+<!-- сто чисел -->
+<section class="g" id="sto">
+  <div class="t white c5 tall">
+    <h2>Сто чисел. Девятнадцать слов</h2>
+    <div>
+      <p class="lead">Сто слов никто не учит. Учат девять единиц, девять десятков и yüz.</p>
+      <p class="lead">Остальное ты собираешь сам: сначала десяток, потом единица. Между ними ничего.</p>
+      <button class="go" id="show19" type="button">Показать все 19 <span class="round"><svg><use href="#arr"/></svg></span></button>
+    </div>
+  </div>
+  <div class="t light c7 gridtile">
+    <div class="hund" id="hund" role="group" aria-label="Числа от 1 до 100"></div>
+    <p class="note">Веди пальцем по числам</p>
+  </div>
+  <div class="t pink c12 result" id="res" aria-live="polite">
+    <span class="huge" id="resN">47</span>
+    <div class="res-w">
+      <div class="blocks" id="resB"></div>
+      <p class="lead" id="resR"></p>
+    </div>
+    <button class="round big-r" id="resS" type="button" aria-label="Послушать"><svg><use href="#snd"/></svg></button>
+  </div>
+</section>
+
+<!-- единицы -->
+<section class="g" id="edinicy">
+  <div class="t white c12 strip">
+    <h2>От одного до десяти</h2>
+    <p class="lead">Нажми на число и повтори вслух. Соседи привыкнут. Ударение там, где жирно.</p>
+  </div>
+  <div class="units" id="units"></div>
+</section>
+
+<!-- десятки -->
+<section class="g" id="desyatki">
+  <div class="t red c6 tall tens-l">
+    <h2>Десятки</h2>
+    <button class="tens-n" id="tensSay" type="button" aria-label="Послушать"><span class="huge" id="tensN">10</span><span class="tens-word" id="tensW">on</span></button>
+    <div class="chips" id="tensC" role="group" aria-label="Выбери десяток"></div>
+  </div>
+  <div class="t sand c6 tall tens-r">
+    <div class="fuse" id="fuse" aria-hidden="true"></div>
+    <div id="tensT" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- звуки -->
+<section class="g" id="zvuki">
+  <div class="t white c12 strip">
+    <h2>Три звука, на которых тебя узнают</h2>
+    <p class="lead">Нажми на рот. Он покажет, что делать с твоим.</p>
+  </div>
+  <button class="t pink c4 mouth" type="button" data-m="ü" data-say="üç, yüz"></button>
+  <button class="t green c4 mouth" type="button" data-m="ö" data-say="dört"></button>
+  <button class="t sky c4 mouth" type="button" data-m="ı" data-say="altı, kırk"></button>
+  <div class="t light c12 tourist">
+    <div class="row wrap">
+      <h3 id="tourH">Так говорит турист</h3>
+      <button class="switch" id="tourS" type="button" role="switch" aria-checked="false"><i></i><span>Сделать как надо</span></button>
+    </div>
+    <div class="four" id="tourL"></div>
+  </div>
+</section>
+
+<!-- подвохи -->
+<section class="g" id="podvoh">
+  <div class="t white c12 strip"><h2>Четыре подвоха</h2><p class="lead">Система почти без исключений. Почти. Каждую плитку можно нажать.</p></div>
+  <button class="t red c6 trap" id="trApple" type="button">
+    <h3>Пять яблоко</h3>
+    <div class="stage"><div class="apples" aria-hidden="true"></div><span class="w">beş elma<span class="fall">lar</span></span></div>
+    <p>После числа слово стоит в единственном. Число уже всё сказало, второй раз повторять незачем.</p>
+  </button>
+  <button class="t light c6 trap" id="trYuz" type="button">
+    <h3>У ста есть лицо</h3>
+    <div class="stage"><svg class="yz" viewBox="0 0 120 120" aria-hidden="true"></svg><span class="w" id="yzW">yüz</span><span id="yzT">сто</span></div>
+    <p>Сто это просто yüz, без “один” впереди. Ещё это лицо. Ещё это “плыви!”. Турки как-то разбираются, и ты разберёшься.</p>
+  </button>
+  <button class="t sand c6 trap" id="trHalf" type="button">
+    <h3>Половина и ещё половина</h3>
+    <div class="stage"><svg class="pie" viewBox="0 0 220 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="pie-a"/><path class="pie-b" d="M170 8a42 42 0 0 1 0 84z"/></svg><span class="w" id="hfW">yarım</span><span id="hfT">половина</span></div>
+    <p>Сама по себе половина yarım. После числа buçuk. Bir buçuk porsiyon: полторы порции. Запомни, пригодится в первый же вечер.</p>
+  </button>
+  <button class="t green c6 trap" id="trGap" type="button">
+    <h3>Раздельно, пока не дошло до денег</h3>
+    <div class="stage"><span class="w gap"><span>yirmi</span><i></i><span>beş</span></span><span id="gpT">в сообщении другу</span></div>
+    <p>Числа пишут раздельно. В чеках и векселях наоборот, слитно: в пробел легко дописать лишнее.</p>
+  </button>
+</section>
+
+<!-- жизнь -->
+<section class="g" id="zhizn">
+  <div class="t c4 vid tall"><video muted loop playsinline preload="none" poster="media/v-hall.jpg" data-src="media/v-hall.mp4"></video><span class="pill"><i class="dot"></i>Тимур ищет iki yüz on beş</span></div>
+  <div class="t pink c8 tall phr">
+    <h2>Куда это всё говорить</h2>
+    <div class="chips" id="phrC" role="group" aria-label="Место"></div>
+    <div class="phr-l" id="phrL"></div>
+  </div>
+  <div class="t white c12 phone">
+    <div><h3>Телефон диктуют кусками</h3><p class="lead">Три цифры, три, две, две. Каждый кусок читается как обычное число.</p></div>
+    <button id="phone" type="button" class="phone-b"></button>
+  </div>
+</section>
+
+<!-- казахский -->
+<section class="g" id="qazaq">
+  <div class="t green c5 tall">
+    <h2>Если ты из Казахстана, ты это уже знал</h2>
+    <div><p class="lead">Бір, екі, үш. Bir, iki, üç. Нажми на любое число справа и найди разницу.</p>
+    <a class="go" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener">Спросить в WhatsApp <span class="round"><svg><use href="#wa"/></svg></span></a></div>
+  </div>
+  <div class="t light c7 tall"><div class="qz" id="qz"></div></div>
+</section>
+
+<!-- тренажёр -->
+<section class="g" id="trenazher">
+  <div class="t red c5 tall">
+    <h2>Теперь на скорость</h2>
+    <div><p class="lead">Восемь цен. Последнюю назовёт знакомый продавец.</p>
+    <div class="dots" id="dots" aria-hidden="true"></div></div>
+  </div>
+  <div class="t white c7 tall duel" id="duel2"></div>
+</section>
+
+<!-- шпаргалка -->
+<section class="g" id="shpora">
+  <div class="t white c12 sheet">
+    <div class="row wrap"><h2>Шпаргалка на экран телефона</h2><button class="go" id="copy" type="button"><span>Скопировать</span> <span class="round"><svg><use href="#copy"/></svg></span></button></div>
+    <div class="sheet-g" id="sheet"></div>
+  </div>
+</section>
+
+<!-- РЕКЛАМА -->
+<section class="g" id="alterna">
+  <div class="t pink c12 adhead">
+    <h2>Дальше реклама. Прочитай её по-турецки</h2>
+    <div class="two">
+      <p class="lead">Ты здесь <span id="mins">несколько минут</span>. Когда открывал страницу, эти шесть чисел были шумом. Проверь сейчас: прочитай слово, назови число, нажми на плитку.</p>
+      <p class="score"><span id="adS">0</span> из 6</p>
+    </div>
+  </div>
+  <div class="six" id="six"></div>
+  <div class="t white c12 strip" id="adDone"><p class="mid">Bin это тысяча. Подсказка для последней плитки, дальше ты сам.</p></div>
+</section>
+
+<section class="g">
+  <div class="t c7 tall shot"><video muted loop playsinline preload="none" poster="media/v-trainer.jpg" data-src="media/v-trainer.mp4"></video><span class="pill"><i class="dot"></i>Тренажёр внутри Alterna</span></div>
+  <div class="t green c5 tall">
+    <h2>19 слов дали тебе сто чисел</h2>
+    <div><p class="lead">Весь турецкий собран так же. Корень, к нему детали, порядок один. Понял механизм, и одна деталь открывает сотню фраз.</p>
+    <p class="lead">В Alterna эти детали разложены по порядку, от A0 до C1. С историями, как на этой странице.</p>
+    <a class="btn btn-w" data-buy href="https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41" target="_blank" rel="noopener"><span>Открыть Alterna за $30</span><svg><use href="#arr"/></svg></a></div>
+  </div>
+</section>
+
+<!-- калькулятор времени -->
+<section class="g">
+  <div class="t sand c5 tall">
+    <h2>Сколько стоит “бесплатно”</h2>
+    <p class="lead">Ролик на ютубе. Потом второй, он для другого уровня. Потом закладки, в которые ты не вернёшься. Посчитай, сколько ты ищешь, прежде чем начать учить.</p>
+  </div>
+  <div class="t white c7 tall calc">
+    <label for="rng">Ищу материалы <b id="calM">15 минут</b> в день</label>
+    <input type="range" id="rng" min="5" max="60" step="5" value="15">
+    <div><span class="huge" id="calH">91</span><p class="mid"><span id="calW">doksan bir</span> saat</p><p class="lead">столько часов в год уходит на поиск, а турецкого за это время ноль. В Alterna всё уже собрано, искать не надо.</p></div>
+  </div>
+</section>
+
+<!-- кто ты -->
+<section class="g" id="who">
+  <div class="t pink c6 tall">
+    <h2>Зачем тебе турецкий?</h2>
+    <div class="why" id="why" role="group" aria-label="Зачем тебе турецкий"></div>
+  </div>
+  <div class="t light c6 tall whyr" id="whyR" aria-live="polite"></div>
+</section>
+
+<!-- Тимур -->
+<section class="g" id="timur">
+  <div class="t c4 vid tall"><video muted loop playsinline preload="none" poster="media/v-stairs.jpg" data-src="media/v-stairs.mp4"></video><span class="pill"><i class="dot"></i>Анталья</span></div>
+  <div class="t white c8 tall about">
+    <h2>Меня зовут Тимур</h2>
+    <p class="mid">Учусь в Анталье, в Akdeniz, на инженера-электрика. Турецкий выучил. Электрику осваиваю.</p>
+    <div class="facts">
+      <p><b>C1</b>Год на подготовительном TÖMER и сертификат</p>
+      <p><b>RU → TR</b>Технический переводчик в маркетплейсе</p>
+      <p><b>Консульство</b>Стажировка в Консульстве Казахстана в Анталье</p>
+      <p><b>4 языка</b>Турецкий, казахский, русский, английский</p>
+    </div>
+  </div>
+  <div class="t sky c7 cert"><img src="media/cert.webp" width="1400" height="971" alt="Сертификат Тимура Ахметова, университет Акдениз" loading="lazy"></div>
+  <div class="t red c5 tall"><h3>Правило из учебника забывается к вечеру. Цена, на которой ты прогорел, помнится годами.</h3><p class="lead">Поэтому в Alterna сначала ситуация, потом правило. Так же, как здесь: сначала базар, потом таблица.</p></div>
+</section>
+
+<!-- отзывы -->
+<section class="g" id="otzyvy">
+  <div class="t green c6 tall quote"><p class="mid">“Понимать понимала, но говорить не говорила. Сейчас разбираю грамматику и уже понимаю, почему я отвечаю именно так. Сразу появилась уверенность и вести диалоги стало легче.”</p><p>Элина, из личных сообщений</p></div>
+  <div class="t light c6 rev"><img src="media/r71.webp" width="549" height="228" alt="Отзыв: по одному из тренажёров подготовилась к встрече и смогла ответить на вопросы" loading="lazy"></div>
+  <div class="t pink c6 rev"><img src="media/r76.webp" width="550" height="228" alt="Отзыв: ни на секунду не усомнилась, что сделала правильный выбор" loading="lazy"></div>
+  <div class="t sand c6 rev"><img src="media/r72.webp" width="540" height="146" alt="Отзыв: сразу есть всё необходимое для моего уровня" loading="lazy"></div>
+</section>
+
+<!-- цена -->
+<section class="g" id="cena">
+  <div class="t red c7 price">
+    <h2>Цену тоже прочитай сам</h2>
+    <button class="price-b" id="price" type="button" aria-live="polite"><span class="huge" id="priceW">otuz dolar</span><span id="priceT">Нажми, если сдаёшься</span></button>
+    <div>
+      <p class="mid">Один раз. Доступ навсегда. Все уровни, от A0 до C1.</p>
+      <a class="btn" data-buy href="https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41" target="_blank" rel="noopener"><span>Приобрести доступ</span><svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+  <div class="t green c5 price-wa">
+    <h3>Ты из Казахстана и оплата не проходит?</h3>
+    <div><p class="lead">Напиши мне в WhatsApp. Купишь там, доступ будет тот же.</p>
+    <a class="btn btn-w" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>Купить через WhatsApp</span></a></div>
+  </div>
+</section>
+
+<section class="g" id="faq">
+  <div class="t c5 cut pink"><img src="media/t-laptop.webp" width="596" height="1000" alt="Тимур показывает платформу Alterna на ноутбуке" loading="lazy"></div>
+  <div class="t white c7 faq">
+    <h2>Ты сейчас думаешь</h2>
+    <details><summary>Куплю и заброшу<span class="round"><svg><use href="#plus"/></svg></span></summary><p>Может быть. Поэтому здесь нет подписки: доступ навсегда, и месяц перерыва ничего не стоит. Вернёшься и продолжишь с того же места.</p></details>
+    <details><summary>У меня ноль, я не потяну<span class="round"><svg><use href="#plus"/></svg></span></summary><p>Ноль был, когда ты открыл страницу. Теперь ты считаешь до ста. A0 начинается примерно так же.</p></details>
+    <details><summary>Мне не нужны все уровни<span class="round"><svg><use href="#plus"/></svg></span></summary><p>Открываешь свой и берёшь. Остальные подождут, цена от этого не меняется.</p></details>
+    <details><summary>Карта не проходит<span class="round"><svg><use href="#plus"/></svg></span></summary><p>Напиши в <a class="lnk" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener">WhatsApp</a>, я помогу купить там. Из Казахстана так делают, когда оплата на сайте не прошла.</p></details>
+  </div>
+</section>
+
+<!-- финал -->
+<section class="g" id="final">
+  <div class="t light c6 tall">
+    <h2>Через год тебе снова скажут yüz yirmi beş</h2>
+    <div><p class="lead">Ты достанешь телефон. Попросишь написать цифрами. Продавец напишет. Может быть, даже те самые.</p>
+    <a class="go" href="#sto">Повторить числа <span class="round"><svg><use href="#arr"/></svg></span></a></div>
+  </div>
+  <div class="t red c6 tall">
+    <h2>Или ты скажешь, doksan olur mu?</h2>
+    <div><p class="lead">За девяносто отдашь? И калькулятор впервые понадобится ему, чтобы подумать.</p>
+    <div class="btns"><a class="btn" data-buy href="https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41" target="_blank" rel="noopener"><span>Открыть Alterna за $30</span><svg><use href="#arr"/></svg></a>
+    <a class="btn btn-l" href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp</span></a></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span><b>Alterna</b> Тимур Ахметов</span>
+  <a href="https://wa.me/message/RCHLEOGGLZ5OC1" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#top">Наверх</a>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
