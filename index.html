@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/gsap-bundle.min.js" defer></script>
 <script src="assets/app.js" defer></script>
+<style>.nophoto{grid-template-columns:minmax(0,1fr)!important}.nophoto>*{grid-column:auto!important}@media(max-width:699px){.t.h-timur{min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding-bottom:28px}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,9 +62,9 @@
     <div class="ask-w" id="askW"><span>yüz yirmi beş</span></div>
     <div class="row"><span>Сколько стоит?</span><span><em id="askN">125</em> лир</span></div>
   </div>
-  <a class="t sky h-timur" href="#timur">
+  <a class="t sky h-timur nophoto" href="#timur">
     <span class="pill"><i class="dot"></i>Тимур, автор гайда</span>
-    <img src="media/t-zvuki.webp" width="438" height="1000" alt="Тимур Ахметов" fetchpriority="high">
+    
   </a>
   <a class="t pink h-news" href="#alterna">
     <p class="mid">В конце страницы будет реклама. Ты прочитаешь её по-турецки.</p>
@@ -283,7 +284,7 @@
 
 <!-- Тимур -->
 <section class="g" id="timur">
-  <div class="t c4 vid tall"><video muted loop playsinline preload="none" poster="media/v-stairs.jpg" data-src="media/v-stairs.mp4"></video><span class="pill"><i class="dot"></i>Анталья</span></div>
+  <div class="t c4 vid tall"><video muted loop playsinline preload="none" data-src="media/v-stairs.mp4"></video><span class="pill"><i class="dot"></i>Анталья</span></div>
   <div class="t white c8 tall about">
     <h2>Меня зовут Тимур</h2>
     <p class="mid">Учусь в Анталье, в Akdeniz, на инженера-электрика. Турецкий выучил. Электрику осваиваю.</p>
@@ -323,8 +324,8 @@
   </div>
 </section>
 
-<section class="g" id="faq">
-  <div class="t c5 cut pink"><img src="media/t-laptop.webp" width="596" height="1000" alt="Тимур показывает платформу Alterna на ноутбуке" loading="lazy"></div>
+<section class="g nophoto" id="faq">
+  
   <div class="t white c7 faq">
     <h2>Ты сейчас думаешь</h2>
     <details><summary>Куплю и заброшу<span class="round"><svg><use href="#plus"/></svg></span></summary><p>Может быть. Поэтому здесь нет подписки: доступ навсегда, и месяц перерыва ничего не стоит. Вернёшься и продолжишь с того же места.</p></details>
