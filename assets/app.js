@@ -238,7 +238,7 @@ function ScrollTriggerRefresh(){if(G)ScrollTrigger.refresh()}
   function mins(){var m=Math.max(1,Math.round((Date.now()-t0)/60000));$('#mins').textContent=m+' '+plural(m,'минуту','минуты','минут')}
   watch($('.adhead'),mins);
   var r=$('#rng');function calc(){var m=+r.value,h=Math.round(m*365/60);$('#calM').textContent=m+' минут';$('#calH').textContent=h;$('#calW').textContent=tr(h)}r.oninput=calc;calc();
-  var p=0;$('#price').onclick=function(){p=1-p;$('#priceW').textContent=p?'$30':'otuz dolar';$('#priceT').textContent=p?'Тридцать долларов, один раз':'Нажми, если сдаёшься';if(G)G.fromTo('#priceW',{yPercent:26},{yPercent:0,duration:.6,ease:'back.out(1.8)'});say('otuz dolar')};
+  var p=0;$('#price').onclick=function(){p=1-p;$('#priceW').textContent=p?'30 €':'otuz euro';$('#priceT').textContent=p?'Тридцать евро, один раз':'Нажми, если сдаёшься';if(G)G.fromTo('#priceW',{yPercent:26},{yPercent:0,duration:.6,ease:'back.out(1.8)'});say('otuz euro')};
 })();
 
 /* зачем тебе */
@@ -249,7 +249,7 @@ function ScrollTriggerRefresh(){if(G)ScrollTrigger.refresh()}
   ['Работа','Начни с 36 гайдов по работе','Для тех, кто ищет, и для тех, кто уже пашет. Отдельный раздел, листать остальное не нужно.','v-guide'],
   ['Экзамен','Начни с блока своего уровня','32 блока, A1, A2, B1, B2 и C1 по отдельности. Видно, что именно спросят, и где у тебя дырка.','v-cartoons']],w=$('#why'),r=$('#whyR');
   function set(i,u){$$('button',w).forEach(function(b,k){b.setAttribute('aria-pressed',String(k===i))});var x=W[i],ext=x[3].slice(0,2)==='v-'?'.jpg':'.webp';
-    r.innerHTML='<img src="media/'+x[3]+ext+'" alt="Экран платформы Alterna" loading="lazy"><div><h3>'+x[1]+'</h3><p class="lead">'+x[2]+'</p><a class="btn" data-buy href="https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41" target="_blank" rel="noopener"><span>Открыть за $30</span>'+ic('arr')+'</a></div>';
+    r.innerHTML='<img src="media/'+x[3]+ext+'" alt="Экран платформы Alterna" loading="lazy"><div><h3>'+x[1]+'</h3><p class="lead">'+x[2]+'</p><a class="btn" data-buy href="https://app.lava.top/products/2cdbb9f8-e65b-443e-8d2c-4fea4c121e41" target="_blank" rel="noopener"><span>Открыть за 30 €</span>'+ic('arr')+'</a></div>';
     if(G&&u)G.from(r.children,{x:70,duration:.6,stagger:.08,ease:'power3.out'});if(u&&innerWidth<1000)r.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
   W.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.innerHTML='<span>'+x[0]+'</span><span class="round">'+ic('arr')+'</span>';b.onclick=function(){set(i,true)};w.appendChild(b)});set(0);
 })();
